@@ -24,7 +24,7 @@
     "outline": "prose outline"
   },
   "devDependencies": {
-    "@amitkaps/craftz": "0.35.0",
+    "@amitkaps/craftz": "0.36.0",
     "@amitkaps/markz": "0.10.0",
     "@amitkaps/prose": "0.15.0",
     "@sveltejs/adapter-cloudflare": "^10.0.0",
@@ -35,7 +35,7 @@
     "svelte": "^5.60.2",
     "svelte-check": "^4.7.9",
     "typescript": "^6.0.3",
-    "vite-plus": "1.9.0",
+    "vite-plus": "1.10.0",
     "zod": "^4.6.7"
   },
   "devEngines": {
