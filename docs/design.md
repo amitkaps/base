@@ -3,7 +3,7 @@ title: Design
 summary: "Every piece in the starter, and why it was chosen."
 ---
 
-An opinionated, kept-current base for SvelteKit apps on Cloudflare Workers. Two config files carry the weight: **`vite.config.ts`** (dev + toolchain) and **`wrangler.toml`** (deploy).
+An opinionated, kept-current base for SvelteKit apps on Cloudflare Workers. Two config files carry the weight: **`vite.config.ts`** (dev + toolchain) and **`cloudflare.config.ts`** (deploy).
 
 ## What's in it
 
@@ -17,7 +17,7 @@ An opinionated, kept-current base for SvelteKit apps on Cloudflare Workers. Two 
 | Styling    | Plain CSS                      | Tokens in `src/app.css`, no framework          |
 | Deploy     | `@sveltejs/adapter-cloudflare` | Cloudflare Workers                             |
 | CI         | GitHub Actions                 | Checks on every PR and push to `main`          |
-| CD         | Workers Builds (Git)           | Deploys `main`, previews other branches        |
+| CD         | Workers Builds (Git)           | Deploys `main`                                 |
 
 No UI library is bundled — add the one you want (Bits UI, Melt, your own) when you need it.
 
@@ -32,9 +32,9 @@ No UI library is bundled — add the one you want (Bits UI, Melt, your own) when
 | `pnpm fix`     | writes the format and lint fixes                            |
 | `pnpm test`    | unit tests (Vitest, through `vp test`)                      |
 | `pnpm verify`  | `check` + `test` + `build`: what CI and every deploy run    |
-| `pnpm ship`    | `wrangler deploy` of the last build (normally left to CD)   |
+| `pnpm ship`    | `cf deploy --prebuilt` of the last build (left to CD)       |
 
-`pnpm check` runs `vp check`, then `svelte-check`. `vp check` formats, lints and type-checks the `.ts` and `.js`, from the `fmt` and `lint` blocks of `vite.config.ts`. `svelte-check` adds the `.svelte` types and the template and a11y diagnostics. Before both, `svelte-kit sync` and `wrangler types` write the generated types they read.
+`pnpm check` runs `vp check`, then `svelte-check`. `vp check` formats, lints and type-checks the `.ts` and `.js`, from the `fmt` and `lint` blocks of `vite.config.ts`. `svelte-check` adds the `.svelte` types and the template and a11y diagnostics. Before both, `svelte-kit sync` writes the generated types they read, SvelteKit's and the Worker's.
 
 Escape hatches, when you want them directly:
 
@@ -43,7 +43,7 @@ pnpm exec vp lint          # lint alone
 pnpm exec vp test          # watch mode
 ```
 
-`prepare` (on every `pnpm install`) runs `svelte-kit sync` and `wrangler types`, so a fresh clone typechecks with no extra step. `worker-configuration.d.ts` is generated, not committed.
+`prepare` (on every `pnpm install`) runs `svelte-kit sync`, so a fresh clone typechecks with no extra step. The Worker's types, in `.cloudflare/types`, are generated, not committed.
 
 ## Layout
 
@@ -59,7 +59,7 @@ src/
     +page.svelte            home — links to the docs
     docs/[slug].md/         renders one doc at /docs/<file>.md; prerendered
 vite.config.ts             SvelteKit, format, lint and test config
-wrangler.toml              Cloudflare deploy config
+cloudflare.config.ts       Cloudflare deploy config
 ```
 
 Import helpers, schemas and docs from `#lib`. Import components and assets by their own path, like `#lib/components/X.svelte`, which `imports` in `package.json` maps.

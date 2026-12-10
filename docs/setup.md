@@ -8,14 +8,14 @@ One-time steps to turn this starter into a real project. Everything else is alre
 ## 1. Rename
 
 - `package.json` → `name`
-- `wrangler.toml` → `name`, which becomes the Workers subdomain
+- `cloudflare.config.ts` → `name`, the Worker's name
 - the docs in `docs/` (`design.md`, `setup.md`, `upgrade.md`, `plan.md`, `lessons.md`, `development.md`) — make them yours. Each carries its `title` and `summary` in frontmatter, and `docs/README.md`'s `nav` sets their order
 
 ## 2. Cloudflare
 
 Deploys come from Cloudflare's Git integration (Workers Builds), not from GitHub Actions, so there's no API token or secret to keep.
 
-1. In the Cloudflare dashboard, create a Worker connected to this GitHub repo. Its name must match `name` in `wrangler.toml`.
+1. In the Cloudflare dashboard, create a Worker connected to this GitHub repo. Its name must match `name` in `cloudflare.config.ts`.
 2. Set its build settings. They're the same in every project, because the steps themselves live in `package.json`:
 
    ```text
@@ -25,28 +25,26 @@ Deploys come from Cloudflare's Git integration (Workers Builds), not from GitHub
    NODE_VERSION     26
    ```
 
-`verify` runs `check`, `test` and `build`, so a failing check stops the deploy. `ship` uploads what `verify` built. Each push to `main` deploys, and other branches get preview URLs.
+`verify` runs `check`, `test` and `build`, so a failing check stops the deploy. `ship` uploads what `verify` built. Each push to `main` deploys.
 
 First manual deploy, if you want one before connecting the repo:
 
 ```sh
-pnpm exec wrangler login
+pnpm exec cf auth login
 pnpm run verify && pnpm run ship
 ```
 
 Write `pnpm run ship`, never `pnpm deploy`: `deploy` is a built-in pnpm command and never reaches a script.
 
-The Worker is reachable at `<name>.<your-subdomain>.workers.dev`.
+The Worker answers only on its domain, since craftz's rules turn `workers.dev` and preview URLs off.
 
 ## 3. Custom domain
 
-`wrangler.toml` has a `routes` entry mapping the Worker to a hostname. Point it at your domain, whose zone must be on the same Cloudflare account. Cloudflare creates the DNS record and certificate on the next deploy:
+`cloudflare.config.ts` lists the Worker's hostnames in `domains`. Point it at your domain, whose zone must be on the same Cloudflare account. Cloudflare creates the DNS record and certificate on the next deploy:
 
-```jsonc
-"routes": [{ "pattern": "app.example.com", "custom_domain": true }]
+```ts
+domains: ["app.example.com"],
 ```
-
-Remove the entry to deploy to `workers.dev` only.
 
 ## 4. Branch protection + PR workflow
 
