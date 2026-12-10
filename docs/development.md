@@ -13,7 +13,7 @@ pnpm dev
 pnpm verify    # what CI and every deploy run
 ```
 
-`check` runs more than `vp check`. `svelte-kit sync` and `wrangler types` generate the types SvelteKit and the Worker need first, and `svelte-check` checks the `.svelte` files after, since oxlint doesn't type-check them.
+`check` runs more than `vp check`. `svelte-kit sync` generates the types SvelteKit and the Worker need first, and `svelte-check` checks the `.svelte` files after, since oxlint doesn't type-check them.
 
 ## The docs pages
 
@@ -21,6 +21,6 @@ The docs in `docs/` are the site's pages. [src/lib/docs.ts](../src/lib/docs.ts) 
 
 ## The site
 
-[base.amitkaps.com](https://base.amitkaps.com) is the Worker `base`, built from `main` by Cloudflare's Git integration with the settings in craftz's rules. `ship` runs `wrangler deploy`, since cf can't deploy SvelteKit yet ([lessons](lessons.md#cloudflare)).
+[base.amitkaps.com](https://base.amitkaps.com) is the Worker `base`, built from `main` by Cloudflare's Git integration with the settings in craftz's rules. `ship` runs `cf deploy --prebuilt` on the Build Output the adapter wrote ([lessons](lessons.md#cloudflare)).
 
 The docs used to be served at `/stack`, `/setup`, `/upgrade` and `/lessons`. [\_redirects](../_redirects) sends those addresses to the docs' paths, and the Cloudflare adapter reads it from the project root.

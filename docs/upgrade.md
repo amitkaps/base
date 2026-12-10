@@ -30,7 +30,7 @@ pnpm install
 pnpm verify
 ```
 
-`pnpm install` regenerates `worker-configuration.d.ts` via `prepare`, so a `wrangler` bump needs nothing extra. Workers Builds deploys on merge to `main`, so confirm `base.<subdomain>.workers.dev` and the custom domain still serve.
+`pnpm install` regenerates the Worker's types via `prepare`, so a `cf` or adapter bump needs nothing extra. Workers Builds deploys on merge to `main`, so confirm the custom domain still serves.
 
 ## Node & pnpm
 

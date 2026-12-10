@@ -8,7 +8,7 @@
  */
 import { defineConfig, lazyPlugins } from "vite-plus";
 
-const generated = [".svelte-kit/**", "build/**", "worker-configuration.d.ts"];
+const generated = [".svelte-kit/**", ".cloudflare/**", "build/**"];
 
 export default defineConfig({
   plugins: [

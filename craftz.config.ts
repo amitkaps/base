@@ -7,10 +7,8 @@ export default {
   hold: {
     "tools-typescript":
       "svelte-check accepts TypeScript 5 and 6 only. Move when its peer range takes 7.",
-    "cloudflare-config":
-      "cf can't deploy SvelteKit, since the adapter doesn't write cf's Build Output. Move when it does.",
     "tools-tsconfig":
-      "SvelteKit needs $app/types in types, and checkJs off, or svelte-check reads the Worker wrangler builds. Move when either changes.",
+      "SvelteKit needs $app/types in types, and its generated $app/tsconfig in extends. Move when it doesn't.",
   },
 
   codeHealth: {
