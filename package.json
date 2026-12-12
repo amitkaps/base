@@ -24,7 +24,7 @@
     "outline": "prose outline"
   },
   "devDependencies": {
-    "@amitkaps/craftz": "0.37.0",
+    "@amitkaps/craftz": "0.38.0",
     "@amitkaps/markz": "0.10.0",
     "@amitkaps/prose": "0.15.0",
     "@sveltejs/adapter-cloudflare": "^10.0.0",
