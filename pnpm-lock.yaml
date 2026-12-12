@@ -186,8 +186,8 @@ importers:
   .:
     devDependencies:
       '@amitkaps/craftz':
-        specifier: 0.37.0
-        version: 0.37.0(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(esbuild@0.28.2)(svelte@5.60.2)(typescript@6.0.3))
+        specifier: 0.38.0
+        version: 0.38.0(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(esbuild@0.28.2)(svelte@5.60.2)(typescript@6.0.3))
       '@amitkaps/markz':
         specifier: 0.10.0
         version: 0.10.0
@@ -227,8 +227,8 @@ importers:
 
 packages:
 
-  '@amitkaps/craftz@0.37.0':
-    resolution: {integrity: sha512-z9TeYKs890lUWfqHj+2h8Ej+GYW26YlEJA7esnMVjXOkbCSc94gl1w2WV/fXct5bOOwEaxtyRtBwZdA2xId1kA==}
+  '@amitkaps/craftz@0.38.0':
+    resolution: {integrity: sha512-J18RezDtokWvcuFY7fKlbvIwr6znG21BhiNNtu2GsB9tD6EPncyigCy03upicaIrPrTfjujXsMcqw9YIRhP15Q==}
     engines: {node: '>=26.15.0'}
     hasBin: true
     peerDependencies:
@@ -1495,8 +1495,8 @@ packages:
     resolution: {integrity: sha512-h8lQ8tacZYnR3vNQTgibj+tODHI5/+l06Au2Pcriv/Gmet0eaj4TwWH41sO9wnHDiQsEj19q0drzdWdeAHtweg==}
     engines: {node: '>=6.5'}
 
-  acorn@8.19.0:
-    resolution: {integrity: sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw==}
+  acorn@8.19.2:
+    resolution: {integrity: sha512-UlXz1bm+5jr58+6wbIbp2doUeFW8j+aQzLQjdP5o3jymYJ4GzQcYgqEKrMXG+4GSaQ3UB6pF6TmtxQwLmLq6gA==}
     engines: {node: '>=0.4.0'}
     hasBin: true
 
@@ -2223,7 +2223,7 @@ packages:
 
 snapshots:
 
-  '@amitkaps/craftz@0.37.0(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(esbuild@0.28.2)(svelte@5.60.2)(typescript@6.0.3))':
+  '@amitkaps/craftz@0.38.0(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(esbuild@0.28.2)(svelte@5.60.2)(typescript@6.0.3))':
     dependencies:
       vite-plus: 1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(esbuild@0.28.2)(svelte@5.60.2)(typescript@6.0.3)
 
@@ -2723,9 +2723,9 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
-  '@sveltejs/acorn-typescript@1.0.13(acorn@8.19.0)':
+  '@sveltejs/acorn-typescript@1.0.13(acorn@8.19.2)':
     dependencies:
-      acorn: 8.19.0
+      acorn: 8.19.2
 
   '@sveltejs/adapter-cloudflare@10.0.0(@sveltejs/kit@3.5.2(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.60.2)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)))(svelte@5.60.2)(typescript@6.0.3)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)))(@types/node@26.6.12)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2))(vitest@5.1.2)(workerd@1.20261208.1)':
     dependencies:
@@ -3044,7 +3044,7 @@ snapshots:
     dependencies:
       event-target-shim: 5.0.1
 
-  acorn@8.19.0: {}
+  acorn@8.19.2: {}
 
   agentkeepalive@4.6.0:
     dependencies:
@@ -3536,9 +3536,9 @@ snapshots:
     dependencies:
       '@jridgewell/remapping': 2.3.5
       '@jridgewell/sourcemap-codec': 1.6.0
-      '@sveltejs/acorn-typescript': 1.0.13(acorn@8.19.0)
+      '@sveltejs/acorn-typescript': 1.0.13(acorn@8.19.2)
       '@types/estree': 1.0.11
-      acorn: 8.19.0
+      acorn: 8.19.2
       aria-query: 5.3.1
       axobject-query: 4.1.0
       clsx: 2.1.1
