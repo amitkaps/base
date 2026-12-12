@@ -120,7 +120,7 @@ export default defineConfig({
   run: {
     cache: { scripts: false, tasks: true },
     tasks: {
-      all: { command: "true", dependsOn: ["check", "tested", "built"], cache: false },
+      all: { command: "true", dependsOn: ["checked", "tested", "built"], cache: false },
       tested: {
         command: "pnpm run test",
         cache: { input: [{ auto: true }, "!dist/**", "!.svelte-kit/**", "!node_modules/$app/**"] },
@@ -128,6 +128,13 @@ export default defineConfig({
       built: {
         command: "pnpm run build",
         cache: { input: [{ auto: true }, "!.svelte-kit/**", "!node_modules/$app/**"] },
+      },
+      checked: {
+        command: "pnpm run check",
+        cache: {
+          input: [{ auto: true }, "!dist/**", "!.svelte-kit/**", "!node_modules/$app/**"],
+          env: ["CRAFTZ_PACKED"],
+        },
       },
     },
   },
