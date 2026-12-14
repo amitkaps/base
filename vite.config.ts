@@ -8,6 +8,9 @@
  */
 import { defineConfig, lazyPlugins } from "vite-plus";
 
+// tsrs-lint runs the tsconfig's content mappers only when told it may (voidzero-dev/vite-plus#3476).
+process.env["TSRS_LINT_RUN_EXTERNAL_CODE"] = "1";
+
 const generated = [".svelte-kit/**", ".cloudflare/**", "build/**"];
 
 export default defineConfig({
