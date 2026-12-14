@@ -12,7 +12,7 @@
     "prose": "prose",
     "build": "SVELTEKIT_OUT_DIR=.svelte-kit/build vp build",
     "preview": "SVELTEKIT_OUT_DIR=.svelte-kit/build vp preview",
-    "check": "svelte-kit sync && vp check --continue-on-error && rm -rf .svelte-kit/.svelte-check && svelte-check --tsgo --tsconfig ./tsconfig.svelte.json && pnpm prose check && pnpm craftz check",
+    "check": "svelte-kit sync && vp check --continue-on-error && rm -rf .svelte-kit/.svelte-check && svelte-check --tsgo && pnpm prose check && pnpm craftz check",
     "fix": "vp check --fix",
     "test": "SVELTEKIT_OUT_DIR=.svelte-kit/test vp test --run",
     "verify": "vp run --log grouped all",
@@ -24,7 +24,7 @@
     "outline": "prose outline"
   },
   "devDependencies": {
-    "@amitkaps/craftz": "0.40.0",
+    "@amitkaps/craftz": "0.41.0",
     "@amitkaps/markz": "0.10.0",
     "@amitkaps/prose": "0.15.0",
     "@sveltejs/adapter-cloudflare": "^10.0.0",

@@ -23,5 +23,12 @@
     "noEmit": true,
     "allowImportingTsExtensions": true
   },
+  "contentMappers": [
+    {
+      "package": "@sveltejs/ts-content-mapper",
+      "include": ["src/**/*"],
+      "extensions": [".svelte"]
+    }
+  ],
   "include": ["src", "vite.config.ts", "cloudflare.config.ts", ".cloudflare/types"]
 }
