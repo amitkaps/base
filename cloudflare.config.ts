@@ -12,7 +12,7 @@ export default {
   worker: {
     name: "base",
     domains: ["base.amitkaps.com"],
-    compatibilityDate: "2026-12-16",
+    compatibilityDate: "2026-12-17",
     compatibilityFlags: ["nodejs_als"],
     workersDev: false,
     previewUrls: false,
